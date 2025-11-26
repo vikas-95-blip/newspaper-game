@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Newspaper Snippet Research Game&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Georgia', serif; /* Newspaper feel */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f4f4f4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* The Sidebar with Snippets */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#sidebar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 30%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-right: 2px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 2px 0 5px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>h2 { margin-top: 0; font-size: 1.2rem; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>p.instructions { font-size: 0.9rem; color: #555; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* The Snippets */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.snippet {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #999;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 1px 1px 3px rgba(0,0,0,0.2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.snippet:active { cursor: grabbing; }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Specific look for text snippets */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-snippet {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Times New Roman', serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.2;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* The Canvas Area */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#canvas-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: radial-gradient(#ddd 1px, transparent 1px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 20px 20px; /* Dot grid for visual aid */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#drop-zone {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Items once dropped on canvas */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.canvas-item {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Controls */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#controls {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 100;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover { background-color: #555; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="sidebar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Newspaper Clippings&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="instructions"&gt;Drag your favorites onto the sheet on the right.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="snippet text-snippet" draggable="true" id="snip1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;BREAKING NEWS&lt;/strong&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Market shifts rapidly as new trends emerge...</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="snippet" draggable="true" id="snip2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img src="https://placehold.co/150x100?text=Ad+Visual" alt="Ad" style="pointer-events: none; width: 100%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="snippet text-snippet" draggable="true" id="snip3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;em&gt;"The best way to predict the future is to create it."&lt;/em&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="snippet" draggable="true" id="snip4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;img src="https://placehold.co/100x100?text=Cartoon" alt="Cartoon" style="pointer-events: none; width: 100%;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="canvas-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="drop-zone"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="saveCollage()"&gt;Finish &amp; Download&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const draggables = document.querySelectorAll('.snippet');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dropZone = document.getElementById('drop-zone');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let draggedItem = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let offsetX = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let offsetY = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. Handle Drag Start (From Sidebar)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>draggables.forEach(draggable =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draggable.addEventListener('dragstart', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>draggedItem = draggable;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Calculate offset so we drop exactly where the mouse is</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rect = draggable.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>offsetX = e.clientX - rect.left;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>offsetY = e.clientY - rect.top;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>e.dataTransfer.effectAllowed = "copy";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 2. Allow Dropping</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dropZone.addEventListener('dragover', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault(); // Necessary to allow dropping</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.dataTransfer.dropEffect = "copy";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 3. Handle Drop (Onto Canvas)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dropZone.addEventListener('drop', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (draggedItem) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Clone the item so the original stays in the sidebar</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const clone = draggedItem.cloneNode(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.classList.remove('snippet');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.classList.add('canvas-item');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.draggable = true; // Make the clone draggable too (to move it around)</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Position the element</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dropX = e.clientX - dropZone.getBoundingClientRect().left - offsetX;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dropY = e.clientY - dropZone.getBoundingClientRect().top - offsetY;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.style.left = `${dropX}px`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.style.top = `${dropY}px`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clone.id = `item-${Date.now()}`; // Unique ID</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add logic to move items *after* they are on the canvas</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addCanvasDragLogic(clone);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>dropZone.appendChild(clone);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>draggedItem = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Logic to move items around once they are already on the canvas</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addCanvasDragLogic(element) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let isDragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let startX, startY, initialLeft, initialTop;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>element.addEventListener('mousedown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isDragging = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startX = e.clientX;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>startY = e.clientY;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initialLeft = element.offsetLeft;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initialTop = element.offsetTop;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>element.style.zIndex = 1000; // Bring to front</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.addEventListener('mousemove', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (isDragging) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const dx = e.clientX - startX;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const dy = e.clientY - startY;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>element.style.left = `${initialLeft + dx}px`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>element.style.top = `${initialTop + dy}px`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.addEventListener('mouseup', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(isDragging) element.style.zIndex = ""; // Reset z-index</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isDragging = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 4. Save Functionality</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveCollage() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const canvasArea = document.getElementById('canvas-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.querySelector('button');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Hide button for screenshot</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.style.display = 'none';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>html2canvas(canvasArea).then(canvas =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Create a download link</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const link = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.download = 'respondent_collage.png';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.href = canvas.toDataURL();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.click();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Show button again</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert("Collage saved! Please email this file to the researcher.");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
